@@ -1,0 +1,240 @@
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f9f9f9;
+    color: #222;
+  }
+
+  .container {
+    max-width: 420px;
+    margin: 0 auto;
+    background-color: #fff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .header {
+    background-color: #1e1e1e;
+    color: white;
+    padding: 20px;
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+    position: relative;
+  }
+
+  .top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .route-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  
+  .dest{
+    
+    display: flex;
+  flex-direction: row;
+  align-items: center;
+  width: 100vw;            
+  justify-content: space-between;
+  padding-left: 1rem;      
+  padding-right: 1rem; 
+  }
+  .from ,.to{
+    text-align: center;
+    font-size: 4.5vw;
+
+    width: 40vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .back-button svg {
+    width: 16px;
+    height: 16px;
+    stroke: white;
+  }
+
+  .route-text {
+    font-size: 15px;
+    color: #fff;
+  }
+
+  .arrow {
+    font-size: 20px;
+    font-weight: bold;
+  }
+
+  .bus-number {
+    font-size: 36px;
+    font-weight: bold;
+  }
+
+  .image-placeholder {
+    background-color: #d3d3d3;
+    height: 110px;
+    border-radius: 12px;
+    margin-top: 18px;
+  }
+
+  .timeline {
+    margin: 5vh 20px;
+    font-size: 6vw;
+  }
+
+  .stop {
+    display: flex;
+    align-items: flex-start;
+    gap: 5vw;
+    text-transform: uppercase;
+  }
+  .stop img{
+    width: 8vw;
+    height: 8vw;
+  }
+
+ 
+  
+
+  .time {
+   
+    font-weight: 500;
+  }
+
+  .stop-name {
+    font-weight: 600;
+    display: flex;
+    justify-content: flex-start;
+  }
+  .svg{
+    display: flex;
+    flex-direction: column;
+    gap: 2vw;
+    justify-content: flex-start;
+    align-items: center;
+    justify-content: center;
+  }
+  .svg span{
+    padding-right: 1.8vw;
+  }
+  .stop:last-child .svg span{
+  
+    display: none;
+  }
+  .stop:last-child .svg{
+    margin-left: 1vw;
+  }
+
+ 
+
+  .button-container {
+    padding: 0 20px 30px;
+    margin-top: auto;
+  }
+
+  .view-button {
+    background-color:#6138f6;
+    color: white;
+    width: 100%;
+    padding: 14px;
+    font-weight: 600;
+    border: none;
+    border-radius: 14px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 16px;
+    gap: 8px;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+
+  .view-button:hover {
+    background-color: #0d209e;
+  }
+
+  .view-button svg {
+    width: 16px;
+    height: 16px;
+  }
+  .image{
+      font-size: 5vw;
+      display: flex;
+      flex-direction: row;
+      padding: 3vw;
+      justify-content: space-between;
+      
+      
+  }
+  .name{
+      display: flex;
+      color: white;
+      font-weight: 600;
+      font-size: 9vw;
+      text-transform: capitalize;
+      align-items: flex-end;
+      margin-left: 2vw;
+
+  }
+ 
+  .img-div img{
+      width: 65vw;
+      height: 45vw;
+      object-fit: cover;
+      border-radius: 20px;
+  }
+  .upperdiv{
+      width: 100vw;
+      height: 35.33vh; /* 2/6 of screen height */
+      display: flex;
+      flex-direction: column;
+      background-color: black;
+      border-bottom-left-radius: 1.5rem; /* 3xl = 24px = 1.5rem */
+      border-bottom-right-radius: 1.5rem;
+  }
+  .place{
+     
+      width: 100vw;
+      padding: 0.75rem;
+      
+     
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      color: #ffffff;            /* text-stone-50 */
+      list-style: none;
+      text-transform: capitalize;
+      font-size: 1.25rem;        /* text-xl = 20px */
+
+
+}
+.toFrom{
+display: flex;
+flex-direction: row;
+justify-content: space-between;
+width: 100vw;
+padding-left: 1rem;   /* px-4 = 16px */
+padding-right: 1rem;
+}
+
+  
+
+@media (min-width: 450px) {
+  body{
+    display: none;
+  }
+
+}        

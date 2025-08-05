@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bus Route Search</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+            text-transform: uppercase;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        input[type="text"] {
+            width: 300px;
+            padding: 10px;
+            font-size: 16px;
+            text-transform: capitalize;
+        }
+
+        .dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 300px;
+            border: 1px solid #ccc;
+            border-top: none;
+            max-height: 150px;
+            overflow-y: auto;
+            background-color: white;
+            z-index: 1000;
+            display: none;
+        }
+
+        .dropdown li {
+            padding: 10px;
+            cursor: pointer;
+            list-style: none;
+        }
+
+        .dropdown li:hover {
+            background-color: #f0f0f0;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Search Bus Routes</h2>
+
+    <form method="GET" action="/search/filter">
+        <div class="form-group">
+            <label for="from">Travelling From:</label><br>
+            <input type="text" id="from" name="from" autocomplete="off">
+            <ul class="dropdown" id="from-dropdown"></ul>
+        </div>
+
+        <div class="form-group">
+            <label for="to">Destination:</label><br>
+            <input type="text" id="to" name="to" autocomplete="off">
+            <ul class="dropdown" id="to-dropdown"></ul>
+        </div>
+
+        <button type="submit" class="search">Search</button>
+    </form>
+    <script >
+
+
+ // All available routes from the server
+ const routes = <%- JSON.stringify(routes) %>;//makes the routes to sting and suggest auto dropdown
+
+ const fromInput = document.getElementById('from');
+ const toInput = document.getElementById('to');
+ const fromDropdown = document.getElementById('from-dropdown');
+ const toDropdown = document.getElementById('to-dropdown');
+
+ // Auto-suggest function
+ function showSuggestions(input, dropdown, fieldId) {
+     const value = input.value.toLowerCase();
+     dropdown.innerHTML = ''; // Clear existing items
+
+     if (value === '') {
+         dropdown.style.display = 'none';
+         return;
+     }
+
+     const filtered = routes.filter(route => route.toLowerCase().includes(value));
+     if (filtered.length === 0) {
+         dropdown.style.display = 'none';
+         return;
+     }
+
+     filtered.forEach(route => {
+         const li = document.createElement('li');
+         li.textContent = route;
+         li.onclick = () => selectRoute(fieldId, route);
+         dropdown.appendChild(li);
+     });
+
+     dropdown.style.display = 'block';
+ }
+
+ function selectRoute(fieldId, value) {
+     const input = document.getElementById(fieldId);
+     const dropdown = document.getElementById(fieldId + '-dropdown');
+     input.value = value;
+     dropdown.style.display = 'none';
+ }
+
+ fromInput.addEventListener('input', () => {
+     showSuggestions(fromInput, fromDropdown, 'from');
+ });
+
+ toInput.addEventListener('input', () => {
+     showSuggestions(toInput, toDropdown, 'to');
+ });
+
+ document.addEventListener('click', function(event) {
+     if (!fromInput.contains(event.target) && !fromDropdown.contains(event.target)) {
+         fromDropdown.style.display = 'none';
+     }
+     if (!toInput.contains(event.target) && !toDropdown.contains(event.target)) {
+         toDropdown.style.display = 'none';
+     }
+ });
+    </script>
+
+</body>
+</html>

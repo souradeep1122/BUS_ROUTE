@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/locomotive-scroll@3.5.4/dist/locomotive-scroll.css">
+  <title>Bus Route</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/stylesheets/AvailableBus.css">
+  
+</head>
+<body>
+ 
+  
+  <div class="uppdiv">
+        <div class="place">
+        
+          
+          <j class="dest">
+            <li class="from"><%= from %></li>
+            <li class="text-2xl"><i class="ri-arrow-right-line"></i></li>
+            <li class="to"><%= to %></li>
+          </j>
+        </div>
+        <div class="avail">        
+          <li>Available bus</li>
+          <li class="text-2xl"><i class="ri-arrow-right-line"></i></li>
+          <li><%= buses.length %></li>
+        </div>
+        
+
+  </div>
+
+ 
+<div class="pt-40">
+    <% if (buses.length === 0) { %>
+        <p style="text-align:center;">No buses found.</p>
+    <% } else { %>
+
+ 
+  <!-- Card 2 -->
+  <% buses.forEach(bus => { %>
+  <div class="bus-card">
+    <div class="bus-number"><%= bus.Busname %></div>
+    <div class="private-bus">Private Bus</div>
+    <div class="route-info">
+      <div class="location">
+        <div class="route"><%= bus.Routes[0] || 'N/A' %></div>
+        <div class="start">Start</div>
+      </div>
+      <div class="arrow"><img src="/images/Arrow-Dashed-Right--Streamline-Core-Remix (1).png" alt=""></div>
+      <div class="location">
+        <div><%= bus.Routes[bus.Routes.length - 1] || 'N/A' %></div>
+        <div class="end">End</div>
+      </div>
+    </div>
+    <a href="/AllBus/<%= bus.id %>"><button class="route-button">View Route </button></a>
+</div>
+<% }) %>
+<% } %>
+
+  
+</div>
+<h2 class="laptop">fuck u</h2>
+
+
+</body>
+</html>

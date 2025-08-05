@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link
+  href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css"
+  rel="stylesheet"
+/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/locomotive-scroll@3.5.4/dist/locomotive-scroll.css">
+  <title>Bus Route UI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/stylesheets/Busdetail.css">
+  
+</head>
+<body>
+  <div class="container">
+
+    <!-- Header Section -->
+    <div class="upperdiv">
+        
+      
+      <div class="place">
+        
+          
+        <j class="dest">
+          <li class="from">haldiram</li>
+          <li class="text-2xl"><i class="ri-arrow-right-line"></i></li>
+          <li class="to">kaikhali</li>
+        </j>
+      </div>
+        <div class="image">
+            <div class="name"><%=BusInfo.Busname %></div>
+            <div class="img-div"><img src="/images/busimg3.png" alt=""></div>
+        </div>
+
+        
+        
+
+  </div>
+
+    <!-- Timeline Section -->
+    <div class="timeline">
+    <% BusInfo.Routes.forEach(bus => { %>
+      <div class="stop">
+        <div class="svg">
+          <img src="/images/busstationsvg.png" alt="">
+          <span class="downarrow"><img src="/images/dottedarrowsvg.png" alt=""></span>
+        </div>
+        <div class="stop-name"><%= bus %></div>
+      </div>
+    <% }) %>
+      
+    </div>
+
+    <!-- Button -->
+    <div class="button-container">
+      <button class="view-button">
+        View On Map
+        <svg fill="none" stroke="black" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</body>
+</html>

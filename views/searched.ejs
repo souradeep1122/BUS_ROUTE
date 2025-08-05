@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>All Buses</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 40px;
+        }
+
+        table {
+            width: 80%;
+            border-collapse: collapse;
+            margin: 0 auto;
+        }
+
+        th, td {
+            padding: 12px 16px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        tr:hover {
+            background-color: #f9f9f9;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>All Bus Details</h2>
+    <div class="div" style="display: flex; justify-content: space-between;"><h2><%= from %></h2><h2>To</h2><h2><%= to %></h2></div>
+    
+
+    <% if (buses.length === 0) { %>
+        <p style="text-align:center;">No buses found.</p>
+    <% } else { %>
+        <table>
+            <thead>
+                <tr>
+                    <th>Bus Name</th>
+                    <th>From</th>
+                    <th>To</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% buses.forEach(bus => { %>
+                    <tr>
+                        <td><%= bus.Busname %></td>
+                        <td><%= bus.Routes[0] || 'N/A' %></td>
+                        <td><%= bus.Routes[bus.Routes.length - 1] || 'N/A' %></td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    <% } %>
+
+</body>
+</html>

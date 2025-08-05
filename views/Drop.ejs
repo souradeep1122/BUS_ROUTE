@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Looped Dropdown Example</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        .dropdown-container {
+            position: relative;
+            display: inline-block;
+        }
+        input[type="text"] {
+            padding: 10px;
+            width: 200px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .dropdown-list {
+            display: none;
+            position: absolute;
+            border: 1px solid #ccc;
+            background-color: white;
+            width: 200px;
+            max-height: 150px;
+            overflow-y: auto;
+            z-index: 1;
+            border-radius: 4px;
+        }
+        .dropdown-list div {
+            padding: 10px;
+            cursor: pointer;
+        }
+        .dropdown-list div:hover {
+            background-color: #f0f0f0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="dropdown-container">
+    <input type="text" id="inputBox" placeholder="Type to search..." onfocus="showDropdown()" oninput="filterDropdown()">
+    <div id="dropdownList" class="dropdown-list"></div>
+</div>
+
+<script>
+
+    // Populate dropdown on page load
+    const dropdownList = document.getElementById('dropdownList');
+    items.forEach(item => {
+        const div = document.createElement('div');
+        div.textContent = item;
+        div.onclick = function() {
+            document.getElementById('inputBox').value = item;
+            hideDropdown();
+        };
+        dropdownList.appendChild(div);
+    });
+
+    function showDropdown() {
+        dropdownList.style.display = 'block';
+    }
+
+    function hideDropdown() {
+        dropdownList.style.display = 'none';
+    }
+
+    function filterDropdown() {
+        const input = document.getElementById('inputBox').value.toLowerCase();
+        const divs = dropdownList.getElementsByTagName('div');
+
+        let hasVisibleItems = false;
+        for (let i = 0; i < divs.length; i++) {
+            const itemText = divs[i].textContent.toLowerCase();
+            if (itemText.includes(input)) {
+                divs[i].style.display = 'block';
+                hasVisibleItems = true;
+            } else {
+                divs[i].style.display = 'none';
+            }
+        }
+
+        if (hasVisibleItems) {
+            showDropdown();
+        } else {
+            hideDropdown();
+        }
+    }
+
+    // Hide dropdown if clicked outside
+    window.onclick = function(event) {
+        if (!event.target.matches('#inputBox')) {
+            hideDropdown();
+        }
+    };
+</script>
+
+</body>
+</html>

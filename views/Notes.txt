@@ -1,0 +1,9 @@
+Achivements till 3/10
+1) created a mongodb schema which whill accepts bus details and routes
+2)created a mongodb querry which whill find the bus name on that routes
+3)Created a Drop down menu which will show the match with available options
+
+
+problems till 3/10
+1)creating a user paramps which will match with the database routes and give bus names
+2)send routes to the drop down menu 

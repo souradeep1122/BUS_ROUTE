@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>All Bus Routes</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 40px;
+            background-color: #f9f9f9;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        ul.route-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        ul.route-list li {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            padding: 12px 18px;
+            margin: 8px 0;
+            border-radius: 6px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <h1>All Available Bus Routes</h1>
+
+    <% if (routes.length === 0) { %>
+        <p>No routes available.</p>
+    <% } else { %>
+        <ul class="route-list">
+            <% routes.forEach(route => { %>
+                <li><%= route %></li>
+            <% }) %>
+        </ul>
+    <% } %>
+</body>
+</html>

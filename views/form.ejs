@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form with Routing</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+
+        textarea {
+            resize: vertical;
+            height: 100px;
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-bottom: 10px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        #output {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #e6ffe6;
+            border: 1px solid #b3ffb3;
+            border-radius: 4px;
+        }
+        .but{
+           
+            background-color: #43b0f0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            margin-bottom: 1vw;
+            padding: 0.7vw 0vw;
+            border-radius: 5px;
+        }
+
+
+
+        
+
+
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        input[type="text"] {
+            width: 300px;
+            padding: 10px;
+            font-size: 16px;
+            text-transform: capitalize;
+        }
+
+        .dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 300px;
+            border: 1px solid #ccc;
+            border-top: none;
+            max-height: 150px;
+            overflow-y: auto;
+            background-color: white;
+            z-index: 1000;
+            display: none;
+        }
+
+        .dropdown li {
+            padding: 10px;
+            cursor: pointer;
+            list-style: none;
+        }
+
+        .dropdown li:hover {
+            background-color: #f0f0f0;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <form action="/" method="post">
+        <h2>Input Form</h2>
+        <div id="formPage">
+            <div class="form-group">
+                <label for="Busname">Name:</label>
+                <input type="text" id="name" name="Busname">
+            </div>
+            <div class="form-group">
+                <label for="Bustype">Details:</label>
+                <textarea id="Bustype" name="Bustype"></textarea>
+            </div>
+           
+            <div id="routesContainer" class="form-group">
+                <label for="Routes">Stop 1:</label>
+                <input type="text" id="route1" name="Routes" autocomplete="off">
+                <ul class="dropdown" id="from-dropdown"></ul>
+                
+            </div>
+            
+
+
+           
+
+            
+
+
+            <b id="addRouteButton" class="but">Add Another Route</b>
+            <button id="submitButton">Submit</button>
+        </div>
+    </form>
+       
+    </div>
+
+    <script>
+        let routeCount = 1;
+
+        const addRouteButton = document.getElementById('addRouteButton');
+        const routesContainer = document.getElementById('routesContainer');
+        const submitButton = document.getElementById('submitButton');
+        const backButton = document.getElementById('backButton');
+        const formPage = document.getElementById('formPage');
+        const outputPage = document.getElementById('outputPage');
+        const outputDiv = document.getElementById('output');
+
+        addRouteButton.addEventListener('click', () => {
+            routeCount++;
+            const newRoute = document.createElement('div');
+            newRoute.classList.add('form-group');
+            newRoute.innerHTML = `
+                <label for="Routes">Route ${routeCount}:</label>
+                <input type="text" id="route ${routeCount}" name="Routes">
+            `;
+            routesContainer.appendChild(newRoute);
+        });
+
+        /*submitButton.addEventListener('click', () => {
+            const name = document.getElementById('name').value;
+            const details = document.getElementById('details').value;
+            let routes = "";
+
+            for (let i = 1; i <= routeCount; i++) {
+                const routeValue = document.getElementById(`route${i}`).value;
+                if (routeValue) {
+                    routes += `<p><strong>Route ${i}:</strong> ${routeValue}</p>`;
+                }
+            }
+
+            if (name && details) {
+                outputDiv.innerHTML = `<p><strong>Name:</strong> ${name}</p><p><strong>Details:</strong> ${details}</p>${routes}`;
+                formPage.style.display = 'none';
+                outputPage.style.display = 'block';
+            } else {
+                alert('Please fill in all fields.');
+            }
+        });
+
+        backButton.addEventListener('click', () => {
+            formPage.style.display = 'block';
+            outputPage.style.display = 'none';
+        });
+
+
+
+
+        <div id="routesContainer" class="form-group">
+
+                <label for="Routes">Route ${routeCount}:</label>
+                <input type="text" id="route1 ${routeCount}" name="Routes">
+
+
+            </div>
+        
+
+*/
+
+
+   
+    </script>
+</body>
+</html>
